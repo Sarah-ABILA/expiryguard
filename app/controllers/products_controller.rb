@@ -3,7 +3,7 @@ class ProductsController < ApplicationController
 
   # GET /products or /products.json
   def index
-    @products = Product.order(:expires_on)
+    @products = Current.user.products.order(:expires_on)
     @products = @products.where(location: params[:location]) if params[:location].present?
     @products = @products.where("name LIKE ?", "%#{params[:q]}%") if params[:q].present?
   end
@@ -14,7 +14,7 @@ class ProductsController < ApplicationController
 
   # GET /products/new
   def new
-    @product = Product.new
+    @product = Current.user.products.new
   end
 
   # GET /products/1/edit
@@ -23,7 +23,7 @@ class ProductsController < ApplicationController
 
   # POST /products or /products.json
   def create
-    @product = Product.new(product_params)
+    @product = Current.user.products.new(product_params)
 
     respond_to do |format|
       if @product.save
@@ -62,7 +62,7 @@ class ProductsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_product
-      @product = Product.find(params.expect(:id))
+      @product = Current.user.products.find(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.

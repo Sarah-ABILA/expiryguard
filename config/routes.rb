@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  resource :session
+  resources :passwords, param: :token
   resources :products
   root "products#index"
   post "products/:id/increment", to: "quantities#increment", as: :increment_product

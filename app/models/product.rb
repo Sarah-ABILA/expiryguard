@@ -1,4 +1,5 @@
 class Product < ApplicationRecord
+  belongs_to :user
   LOCATIONS = {
     "frigo" => "🧊 Frigo",
     "congelateur" => "❄️ Congélateur",
