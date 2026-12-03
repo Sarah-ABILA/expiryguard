@@ -3,9 +3,9 @@
 
 <h1>ExpiryGuard</h1>
 <p class="subtitle">Mon frigo, sous surveillance</p>
-<p><%= link_to "🛒 Liste de courses (#{ShoppingItem.count})", shopping_items_path, class: "shopping-link" %></p>
+<p><%= link_to "🛒 Liste de courses (#{Current.user.shopping_items.count})", shopping_items_path, class: "shopping-link" %></p>
 
-<% all = Product.all.to_a %>
+<% all = Current.user.products.to_a %>
 <div class="summary">
   <span class="pill pill--expired"><%= all.count { |p| p.status == "expired" } %> périmé(s)</span>
   <span class="pill pill--soon"><%= all.count { |p| p.status == "soon" } %> bientôt</span>

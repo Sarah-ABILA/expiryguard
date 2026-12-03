@@ -67,3 +67,15 @@ a.product__name:hover { color: #5B3A8E; }
 
 .search { margin-bottom: 10px; }
 .search input { width: 100%; box-sizing: border-box; padding: 10px 14px; border: 1px solid #d8cfe8; border-radius: 20px; font-size: 1em; background: #fff; }
+
+/* Pages de connexion et d'inscription */
+.auth { max-width: 420px; margin: 3rem auto; padding: 0 1rem; }
+.auth h1 { color: #5B3A8E; margin-bottom: 0.25rem; }
+.auth-sub { color: #777; margin-top: 0; }
+.auth form { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.25rem; }
+.auth input[type="email"], .auth input[type="password"] { padding: 0.8rem 1rem; border: 1px solid #d9d0e8; border-radius: 12px; font-size: 1rem; background: #fff; }
+.auth input[type="submit"] { padding: 0.8rem 1rem; border: 0; border-radius: 12px; background: #5B3A8E; color: #fff; font-size: 1rem; cursor: pointer; }
+.auth-error { background: #fde8e8; color: #b42318; padding: 0.7rem 1rem; border-radius: 12px; margin-top: 1rem; }
+.auth-notice { background: #e6f4ea; color: #1e7a34; padding: 0.7rem 1rem; border-radius: 12px; margin-top: 1rem; }
+.auth-link { text-align: center; margin-top: 1.25rem; }
+.auth-link a { color: #5B3A8E; font-weight: 600; }
