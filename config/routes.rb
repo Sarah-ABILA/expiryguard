@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   resource :registration, only: %i[new create]
   resources :passwords, param: :token
   resources :products
+  post "recettes", to: "recipe_suggestions#create", as: :recipe_suggestions
   root "products#index"
   post "products/:id/increment", to: "quantities#increment", as: :increment_product
   post "products/:id/decrement", to: "quantities#decrement", as: :decrement_product

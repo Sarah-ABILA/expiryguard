@@ -33,6 +33,15 @@ rails s
 
 Puis ouvrir http://localhost:3000
 
+## Idées recettes (IA)
+
+Un bouton propose 2 à 3 recettes avec les produits qui périment dans les 5 prochains jours (les produits déjà périmés sont exclus).
+
+- Activation : définir la variable d'environnement `ANTHROPIC_API_KEY` (le bouton n'apparaît pas sans clé). Modèle modifiable avec `ANTHROPIC_MODEL`.
+- Les noms de produits sont du texte saisi par les utilisateurs : ils sont nettoyés, limités en taille et envoyés comme données, jamais comme consignes. La réponse du modèle est validée et nettoyée avant affichage.
+- Limite de 5 demandes par heure et par utilisateur pour maîtriser le coût.
+- Seuls les noms, quantités, emplacements et jours restants sont envoyés : aucune donnée personnelle.
+
 ---
 
 Projet personnel de Sarah Abila, développeuse Full-Stack (Le Wagon, 2026) — [LinkedIn](https://linkedin.com/in/sarah-abila) · [GitHub](https://github.com/Sarah-ABILA)
