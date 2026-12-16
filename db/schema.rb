@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_184442) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_153551) do
   create_table "products", force: :cascade do |t|
     t.string "name"
     t.date "expires_on"
@@ -20,6 +20,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_184442) do
     t.string "location", default: "frigo", null: false
     t.integer "user_id"
     t.index ["user_id"], name: "index_products_on_user_id"
+  end
+
+  create_table "purchase_logs", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "name", null: false
+    t.string "normalized_name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "normalized_name"], name: "index_purchase_logs_on_user_id_and_normalized_name"
+    t.index ["user_id"], name: "index_purchase_logs_on_user_id"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -48,6 +58,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_184442) do
   end
 
   add_foreign_key "products", "users"
+  add_foreign_key "purchase_logs", "users"
   add_foreign_key "sessions", "users"
   add_foreign_key "shopping_items", "users"
 end
