@@ -33,6 +33,12 @@ rails s
 
 Puis ouvrir http://localhost:3000
 
+## Liste de courses et produits habituels
+
+Quand le dernier exemplaire d'un produit est retiré (ou marqué « terminé »), il est ajouté à la liste de courses, sans doublon. L'appli retient chaque produit ajouté au frigo : un produit ajouté au moins 3 fois en 120 jours, absent du frigo et de la liste, est proposé en un clic dans « Tu en rachètes souvent ».
+
+---
+
 ## Idées recettes (IA)
 
 Un bouton propose 2 à 3 recettes avec les produits qui périment dans les 5 prochains jours (les produits déjà périmés sont exclus).
