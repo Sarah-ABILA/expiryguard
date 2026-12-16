@@ -1,0 +1,31 @@
+<% content_for :title, "Idées recettes" %>
+
+<h1>🍳 Idées recettes</h1>
+<p class="subtitle">Pour les produits qui périment bientôt</p>
+
+<% if @products.any? %>
+  <p class="recipe-products">
+    <% @products.each do |product| %>
+      <span class="pill pill--soon"><%= product.name %> · <%= product.status_label %></span>
+    <% end %>
+  </p>
+<% end %>
+
+<% if @result.ok? %>
+  <% @result.recipes.each do |recipe| %>
+    <article class="recipe">
+      <h2><%= recipe[:title] %></h2>
+      <% if recipe[:minutes].positive? %><p class="recipe-time">⏱ <%= recipe[:minutes] %> min</p><% end %>
+      <% if recipe[:used].any? %><p><strong>Avec :</strong> <%= recipe[:used].join(", ") %></p><% end %>
+      <% if recipe[:extra].any? %><p><strong>En plus :</strong> <%= recipe[:extra].join(", ") %></p><% end %>
+      <ol>
+        <% recipe[:steps].each do |step| %><li><%= step %></li><% end %>
+      </ol>
+    </article>
+  <% end %>
+  <p class="recipe-warning">Recettes générées par IA : vérifie l'état des produits et les allergies avant de cuisiner.</p>
+<% else %>
+  <p class="empty"><%= @result.error %></p>
+<% end %>
+
+<%= link_to "← Retour à mon frigo", root_path, class: "back" %>

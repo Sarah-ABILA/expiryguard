@@ -79,3 +79,12 @@ a.product__name:hover { color: #5B3A8E; }
 .auth-notice { background: #e6f4ea; color: #1e7a34; padding: 0.7rem 1rem; border-radius: 12px; margin-top: 1rem; }
 .auth-link { text-align: center; margin-top: 1.25rem; }
 .auth-link a { color: #5B3A8E; font-weight: 600; }
+
+/* Idées recettes (IA) */
+.recipe-btn { border: 0; cursor: pointer; font: inherit; margin: 4px 0 12px; }
+.recipe { background: #fff; border: 1px solid #d8cfe8; border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+.recipe h2 { color: #5B3A8E; margin: 0 0 4px; font-size: 1.15em; }
+.recipe-time { color: #777; margin: 0 0 8px; font-size: .9em; }
+.recipe ol { padding-left: 20px; }
+.recipe-products .pill { display: inline-block; margin: 2px 2px 2px 0; }
+.recipe-warning { color: #777; font-size: .85em; }
