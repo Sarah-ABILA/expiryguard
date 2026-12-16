@@ -7,6 +7,16 @@
   <%= form.submit "Ajouter", class: "btn" %>
 <% end %>
 
+<% if @suggestions.any? %>
+  <section class="habitual">
+    <h2>Tu en rachètes souvent</h2>
+    <p class="subtitle">Plus au frigo, pas encore sur la liste</p>
+    <% @suggestions.each do |suggestion| %>
+      <%= button_to "+ #{suggestion.name}", shopping_items_path, params: { shopping_item: { name: suggestion.name } }, class: "btn btn--small btn--habitual", form_class: "habitual-form" %>
+    <% end %>
+  </section>
+<% end %>
+
 <div class="shopping-list">
   <% if @shopping_items.empty? %>
     <p class="empty">Liste vide. Le frigo est plein, ou tu es très organisée.</p>

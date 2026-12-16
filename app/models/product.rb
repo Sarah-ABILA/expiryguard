@@ -1,5 +1,6 @@
 class Product < ApplicationRecord
   belongs_to :user
+  after_create :log_purchase
   LOCATIONS = {
     "frigo" => "🧊 Frigo",
     "congelateur" => "❄️ Congélateur",
@@ -30,5 +31,11 @@ class Product < ApplicationRecord
     when "soon" then days_left.zero? ? "Périme aujourd'hui" : "Périme dans #{days_left} j"
     else "Encore #{days_left} j"
     end
+  end
+
+  private
+
+  def log_purchase
+    user.purchase_logs.create(name: name)
   end
 end

@@ -8,7 +8,7 @@ class QuantitiesController < ApplicationController
   def decrement
     product = Current.user.products.find(params[:id])
     if product.quantity.to_i <= 1
-      Current.user.shopping_items.create(name: product.name)
+      Current.user.add_to_shopping_list(product.name)
       product.destroy!
       redirect_to products_path, notice: "Plus de #{product.name} ! Ajouté à la liste de courses 🛒", status: :see_other
     else
