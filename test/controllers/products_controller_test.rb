@@ -2,6 +2,8 @@ require "test_helper"
 
 class ProductsControllerTest < ActionDispatch::IntegrationTest
   setup do
+    @user = users(:one)
+    sign_in_as @user
     @product = products(:one)
   end
 
@@ -36,6 +38,19 @@ class ProductsControllerTest < ActionDispatch::IntegrationTest
   test "should update product" do
     patch product_url(@product), params: { product: { expires_on: @product.expires_on, name: @product.name, quantity: @product.quantity } }
     assert_redirected_to product_url(@product)
+  end
+
+  test "should not show another user's product" do
+    sign_out
+    sign_in_as users(:two)
+    get product_url(@product)
+    assert_response :not_found
+  end
+
+  test "should redirect to login when signed out" do
+    sign_out
+    get products_url
+    assert_redirected_to new_session_path
   end
 
   test "should destroy product" do
